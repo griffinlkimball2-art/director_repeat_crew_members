@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Denis Villeneuve's English-Language Films by Major Crew Members</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="css1">
+:root{color-scheme:light dark;--bg:light-dark(#eb9c42,#1c110a);--bg2:light-dark(#f8dcb4,#2a1a10);--ink:light-dark(#1f1209,#f7e2c8);--soft:light-dark(#4a2c10,#d3b08a);--dot:light-dark(#1f1209,#f0922b);--on:light-dark(#f8dcb4,#1c110a);--line:light-dark(#1f120940,#f7e2c833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+section{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1480px)/2),3vw)}
+h1,h2{font-weight:600;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(32px,5vw,52px);max-width:19em}h2{font-size:clamp(28px,3.6vw,40px)}
+p{margin:12px 0 0;max-width:62ch}
+button{font:500 16px Jost,Futura,sans-serif;color:var(--ink);background:none;border:1.5px solid var(--ink);min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible,.slot:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.slot{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--dot);color:var(--on);font-weight:600;text-align:center;line-height:1.1}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style id="css2">
+.hero{display:flex;align-items:center;gap:clamp(16px,3vw,32px)}#dv{flex:none}#dv .face{width:clamp(104px,14vw,168px)}
+@media(max-width:640px){.hero h1{font-size:26px}}
+#avg{font-size:clamp(17px,2vw,22px);line-height:1.3;color:var(--soft)}#avg span{display:block}#avg span+span{margin-top:6px}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:24px 0;font-size:24px;font-weight:600}
+select{font:500 20px Jost,Futura,sans-serif;color:var(--ink);background:var(--bg2);border:2px solid var(--ink);min-height:48px;padding:0 14px;max-width:100%;cursor:pointer}
+#top{background:var(--bg2);display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:20px clamp(16px,4vw,48px);padding:clamp(16px,2.5vw,28px);margin-bottom:28px;animation:pop .25s ease-out}
+#top[hidden]{display:none}@keyframes pop{from{opacity:0;transform:translateY(-10px)}}
+.id{display:flex;align-items:center;gap:18px}.face{width:112px;flex:none;aspect-ratio:4/5;font-size:34px}.face small,.poster small{display:block;font-weight:400;font-size:14px;margin-top:6px}
+#top h2{font-size:clamp(26px,3vw,34px)}#top h2 small{display:block;font-size:17px;font-weight:400;color:var(--soft);margin-top:6px;line-height:1.3}#top>.note{grid-column:1/-1;margin:0}
+.made{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:14px 12px;margin-top:16px;font-size:14px;line-height:1.2}
+.made .poster{margin-bottom:6px}.made span{color:var(--soft);display:block}
+.poster{aspect-ratio:2/3;font-size:15px;padding:6px}.note{font-size:16px;color:var(--soft)}
+.scroll{overflow-x:auto;overscroll-behavior-x:contain}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:1436px;table-layout:fixed;font-size:15px;line-height:1.25}
+th,td{padding:10px 6px;text-align:left;vertical-align:top;border-top:1.5px solid var(--line);font-weight:400}
+thead th{border:0;font-weight:600;font-size:16px}thead .poster{margin-bottom:8px}
+tbody th{font-weight:600;position:sticky;left:0;background:var(--bg);z-index:1}thead td{border:0;position:sticky;left:0;background:var(--bg);z-index:1}
+td span{white-space:nowrap;display:block;width:max-content;padding:3px 5px;margin:0 -5px}td span+span{margin-top:3px}
+td span.hit{background:var(--dot);color:var(--on);font-weight:500}
+td .rep{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+td.r{font-size:22px;font-weight:600;line-height:1}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:22px}.foot p{margin:0}
+@media(max-width:640px){table{font-size:14px}.id{flex-direction:column;align-items:flex-start;gap:12px}#top{padding:14px}#top h2{font-size:22px}.made{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.made .poster{font-size:13px;padding:3px}}
+</style>
+<section>
+<div class="hero"><div id="dv"></div><div><h1>Denis Villeneuve's English-Language Films by Major Crew Members</h1><p id="avg"></p></div></div>
+<div class="pick"><label for="role">See the Top:</label><select id="role"><option value="">Choose a Role</option></select></div>
+<div id="top" aria-live="polite" hidden></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Crew by film"><table id="t"></table></div>
+<div class="foot"><p class="note">Underlined names are recurring crew members, with two or more films.</p></div>
+</section>
+<script src="crew.js"></script>
+<script>{
+const $=q=>document.querySelector(q);
+const crafts=Object.keys(C),at=(c,i)=>C[c][i].split('|');
+const ini=n=>n.split(' ').map(w=>w[0]).join('');
+// pictures live in pictures/, named after the person or film: 'Dune: Part Two' -> dune-part-two.jpg
+const file=k=>'pictures/'+k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
+// if there is no picture yet, the image removes itself and the initials or title underneath show
+const pic=k=>`<img alt="" src="${file(k)}" onerror="this.remove()">`;
+const slot=(k,cls,txt)=>`<div class="slot ${cls}" data-k="${k}"><div>${txt}</div>${pic(k)}</div>`;
+const out=f=>f.filter(i=>F[i][2]!==null);
+const count=f=>{const n=out(f).length,u=f.length-n,w=k=>`${k} Film${k===1?'':'s'}`;return w(n)+(u?` (${u} Upcoming)`:'')};
+const avg=g=>{const f=out(g);return(Math.round(f.reduce((s,i)=>s+Math.round(F[i][2]*10),0)*10/f.length)/100).toFixed(2)};
+const poster=i=>slot(F[i][0],'poster',F[i][0]);
+// count films per person in one craft, most first (Villeneuve's own writing credits are noted, not ranked)
+const rank=c=>{const m={};F.forEach((_,i)=>at(c,i).forEach(n=>{if(n!==DV&&n!=='TBA')(m[n]??=[]).push(i)}));return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
+$('#role').insertAdjacentHTML('beforeend',crafts.map(c=>`<option>${c}</option>`).join(''));
+// column widths: role names, then one per film, wide enough for the longest name
+const W=[158,...F.map(()=>142)];
+function table(){
+ $('#dv').innerHTML=slot(DV,'face',`${ini(DV)}`);
+ $('#t').innerHTML='<colgroup>'+W.map(w=>`<col style="width:${w}px">`).join('')+'</colgroup><thead><tr><td></td>'+F.map((f,i)=>`<th scope="col">${poster(i)}${f[0]}</th>`).join('')+'</tr></thead><tbody>'+
+ `<tr><th scope="row">Release Year (USA)</th>${F.map(f=>`<td>${f[1]}</td>`).join('')}</tr><tr><th scope="row">Letterboxd Rating</th>${F.map(f=>`<td class="r">${f[2]===null?'NA':f[2].toFixed(1)}</td>`).join('')}</tr>`+
+ crafts.map(c=>`<tr><th scope="row">${c}</th>${F.map((_,i)=>`<td>${at(c,i).map(n=>`<span${rank(c).some(x=>x[0]===n&&x[1].length>1)?' class="rep"':''} data-n="${n}">${n}</span>`).join('')}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+function show(){
+ const c=$('#role').value,box=$('#top');box.hidden=true;
+ document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
+ if(!crafts.includes(c))return;
+ const top=rank(c).filter(x=>x[1].length>1);
+ box.style.setProperty('--n',Math.min(top.length,2));
+ box.innerHTML=top.map(([n,f])=>`<article><div class="id">${slot(n,'face',`${ini(n)}`)}<h2>${n}<small>${count(f)}</small><small>Average Letterboxd Rating: ${avg(f)}</small></h2></div><div class="made">${f.map(i=>`<div>${poster(i)}${F[i][0]}<span>${F[i][1]}</span></div>`).join('')}</div></article>`).join('')+(c==='Writer'?'<p class="note">Villeneuve himself has 3 writing credits, on the Dune films.</p>':'');
+ box.hidden=false;
+ document.querySelectorAll('#t [data-n]').forEach(e=>e.classList.toggle('hit',top.some(x=>x[0]===e.dataset.n)))}
+table();
+$('#avg').innerHTML=`<span>${count(F.map((_,i)=>i))}</span><span>Average Letterboxd Rating: ${avg(F.map((_,i)=>i))}</span>`;
+$('#role').onchange=show;
+}</script></body></html>
