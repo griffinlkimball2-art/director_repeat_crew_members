@@ -39,7 +39,7 @@ td span{white-space:nowrap;display:block;width:max-content;padding:3px 5px;margi
 td span.hit{background:var(--dot);color:var(--on);font-weight:500}
 td .rep{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 td.r{font-size:22px;font-weight:600;line-height:1}
-.foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:22px}.foot p{margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:22px}.foot p{margin:0}
 @media(max-width:640px){table{font-size:14px}.id{flex-direction:column;align-items:flex-start;gap:12px}#top{padding:14px}#top h2{font-size:22px}.made{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.made .poster{font-size:13px;padding:3px}}
 </style>
 <section>
@@ -47,12 +47,14 @@ td.r{font-size:22px;font-weight:600;line-height:1}
 <div class="pick"><label for="role">See the Top:</label><select id="role"><option value="">Choose a Role</option></select></div>
 <div id="top" aria-live="polite" hidden></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Crew by film"><table id="t"></table></div>
-<div class="foot"><p class="note">Underlined names are recurring crew members, with two or more films.</p></div>
+<div class="foot"><p class="note">Underlined names are recurring crew members, with two or more films.</p><p class="note" id="rumor" hidden>* Rumored</p></div>
 </section>
 <script src="crew.js"></script>
 <script>{
 const $=q=>document.querySelector(q);
-const crafts=Object.keys(C),at=(c,i)=>C[c][i].split('|');
+const crafts=Object.keys(C),raw=(c,i)=>C[c][i].split('|');
+// a * after a name in crew.js marks a rumor: at() drops it so the name still matches, star() puts it back on screen
+const at=(c,i)=>raw(c,i).map(n=>n.replace('*','')),star=(c,i,n)=>raw(c,i).includes(n+'*')?'*':'';
 const ini=n=>n.split(' ').map(w=>w[0]).join('');
 // pictures live in pictures/, named after the person or film: 'Dune: Part Two' -> dune-part-two.jpg
 const file=k=>'pictures/'+k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
@@ -72,17 +74,19 @@ function table(){
  $('#dv').innerHTML=slot(DV,'face',`${ini(DV)}`);
  $('#t').innerHTML='<colgroup>'+W.map(w=>`<col style="width:${w}px">`).join('')+'</colgroup><thead><tr><td></td>'+F.map((f,i)=>`<th scope="col">${poster(i)}${f[0]}</th>`).join('')+'</tr></thead><tbody>'+
  `<tr><th scope="row">Release Year (USA)</th>${F.map(f=>`<td>${f[1]}</td>`).join('')}</tr><tr><th scope="row">Letterboxd Rating</th>${F.map(f=>`<td class="r">${f[2]===null?'NA':f[2].toFixed(1)}</td>`).join('')}</tr>`+
- crafts.map(c=>`<tr><th scope="row">${c}</th>${F.map((_,i)=>`<td>${at(c,i).map(n=>`<span${rank(c).some(x=>x[0]===n&&x[1].length>1)?' class="rep"':''} data-n="${n}">${n}</span>`).join('')}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+ crafts.map(c=>`<tr><th scope="row">${c}</th>${F.map((_,i)=>`<td>${at(c,i).map(n=>`<span${rank(c).some(x=>x[0]===n&&x[1].length>1)?' class="rep"':''} data-n="${n}">${n}${star(c,i,n)}</span>`).join('')}</td>`).join('')}</tr>`).join('')+'</tbody>'}
 function show(){
  const c=$('#role').value,box=$('#top');box.hidden=true;
  document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
  if(!crafts.includes(c))return;
  const top=rank(c).filter(x=>x[1].length>1);
  box.style.setProperty('--n',Math.min(top.length,2));
- box.innerHTML=top.map(([n,f])=>`<article><div class="id">${slot(n,'face',`${ini(n)}`)}<h2>${n}<small>${count(f)}</small><small>Average Letterboxd Rating: ${avg(f)}</small></h2></div><div class="made">${f.map(i=>`<div>${poster(i)}${F[i][0]}<span>${F[i][1]}</span></div>`).join('')}</div></article>`).join('')+(c==='Writer'?'<p class="note">Villeneuve himself has 3 writing credits, on the Dune films.</p>':'');
+ box.innerHTML=top.map(([n,f])=>`<article><div class="id">${slot(n,'face',`${ini(n)}`)}<h2>${n}<small>${count(f)}</small><small>Average Letterboxd Rating: ${avg(f)}</small></h2></div><div class="made">${f.map(i=>`<div>${poster(i)}${F[i][0]}${star(c,i,n)}<span>${F[i][1]}</span></div>`).join('')}</div></article>`).join('')+(c==='Writer'?'<p class="note">Villeneuve himself has 3 writing credits, on the Dune films.</p>':'');
  box.hidden=false;
  document.querySelectorAll('#t [data-n]').forEach(e=>e.classList.toggle('hit',top.some(x=>x[0]===e.dataset.n)))}
 table();
+// only show the rumor note while something is marked
+$('#rumor').hidden=!crafts.some(c=>F.some((_,i)=>C[c][i].includes('*')));
 $('#avg').innerHTML=`<span>${count(F.map((_,i)=>i))}</span><span>Average Letterboxd Rating: ${avg(F.map((_,i)=>i))}</span>`;
 $('#role').onchange=show;
 }</script></body></html>
