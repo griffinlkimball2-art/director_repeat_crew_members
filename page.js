@@ -18,7 +18,7 @@ const ini=n=>n.split(' ').map(w=>w[0]).join('');
 // pictures live in pictures/, named after the person or film: 'Dune: Part Two' -> dune-part-two.jpg
 const file=k=>'pictures/'+k.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
 // if there is no picture yet, the image removes itself and the initials or title underneath show
-const pic=k=>`<img alt="" src="${file(k)}" onerror="this.remove()">`;
+const pic=k=>`<img alt="" src="${file(k)}" decoding="sync" onerror="this.remove()">`;
 const slot=(k,cls,txt)=>`<div class="slot ${cls}" data-k="${k}"><div>${txt}</div>${pic(k)}</div>`;
 const out=f=>f.filter(i=>F[i][2]!==null);
 const count=f=>{const n=out(f).length,u=f.length-n,w=k=>`${k} Film${k===1?'':'s'}`;return w(n)+(u?` (${u} Upcoming)`:'')};
@@ -53,4 +53,6 @@ table();fit();document.fonts?.ready.then(fit);
 $('#rumor').hidden=!crafts.some(c=>F.some((_,i)=>C[c][i].includes('*')));
 $('#avg').innerHTML=`<span>${count(F.map((_,i)=>i))}</span><span>Average Letterboxd Rating: ${avg(F.map((_,i)=>i))}</span>`;
 $('#role').onchange=show;
+// load every dropdown portrait ahead of time, so it's ready the moment a role is picked
+const ready=crafts.flatMap(c=>rank(c).filter(x=>x[1].length>1).map(x=>{const im=new Image();im.src=file(x[0]);return im}));
 }
