@@ -17,6 +17,8 @@ For each released film, count the roles with an underlined name (someone with tw
 
 **Rumors:** put `*` right after the name, like `'Greig Fraser*'`. Remove it once it's confirmed.
 
+**No credit:** use `'NA'` when nobody is credited for a role on a film. It's never underlined, ranked or counted.
+
 **Awards:** each film's Academy Awards are at the bottom of `crew.js`, under `AWARDS`. The notes there explain the format.
 
 **Upcoming films:** use `'TBA'` for the year and `null` for the rating until the film is out.

@@ -35,6 +35,7 @@ const F = [
 
 // One list per role, with one entry per film in the same order as above.
 // If two people share a role, separate them with | inside the quotes. Use 'TBA' for a job that isn't filled yet.
+// Use 'NA' if nobody is credited for a job.
 // Put * right after a name that is only rumored, like 'Greig Fraser*'. Remove the * once it's confirmed.
 const C = {
   'Top-Billed Actor': [

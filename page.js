@@ -25,7 +25,7 @@ const count=f=>{const n=out(f).length,u=f.length-n,w=k=>`${k} Film${k===1?'':'s'
 const avg=g=>{const f=out(g);return(Math.round(f.reduce((s,i)=>s+Math.round(F[i][2]*10),0)*10/f.length)/100).toFixed(2)};
 const poster=i=>slot(F[i][0],'poster',F[i][0]).replace('<div ',`<div tabindex="0" role="button" aria-label="Academy Awards for ${F[i][0]}" `);
 // count films per person in one craft, most first (the director's own credits go in NOTES, not in the ranking)
-const rank=c=>{const m={};F.forEach((_,i)=>at(c,i).forEach(n=>{if(n!==DV&&n!=='TBA')(m[n]??=[]).push(i)}));return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
+const rank=c=>{const m={};F.forEach((_,i)=>at(c,i).forEach(n=>{if(n!==DV&&n!=='TBA'&&n!=='NA')(m[n]??=[]).push(i)}));return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
 $('#role').insertAdjacentHTML('beforeend',crafts.map(c=>`<option>${c}</option>`).join(''));
 function table(){
  $('#dv').innerHTML=slot(DV,'face',`${ini(DV)}`);
