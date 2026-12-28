@@ -1,6 +1,23 @@
-// All the crew information on the page. Edit this file to update the site.
+// All the information on this director's page. Edit this file to update it.
 
 const DV = 'Denis Villeneuve';
+const TITLE = "Denis Villeneuve's English-Language Films by Major Crew Members";
+
+// Page colors, each as [light mode, dark mode].
+const COLORS = {
+  bg: ['#eb9c42', '#1c110a'],
+  bg2: ['#f8dcb4', '#2a1a10'],
+  ink: ['#1f1209', '#f7e2c8'],
+  soft: ['#4a2c10', '#d3b08a'],
+  dot: ['#1f1209', '#f0922b'],
+  on: ['#f8dcb4', '#1c110a'],
+  line: ['#1f120940', '#f7e2c833'],
+};
+
+// Sentences shown in the dropdown panel for a role. Use these for the director's own credits, which aren't ranked.
+const NOTES = {
+  'Writer': 'Villeneuve himself has 3 writing credits, on the Dune films.',
+};
 
 // One line per film: [title, US release year, Letterboxd rating].
 // Use null for the rating until a film is out. That marks it as upcoming and keeps it out of the averages.

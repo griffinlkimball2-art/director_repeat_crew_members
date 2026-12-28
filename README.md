@@ -1,18 +1,25 @@
-# Denis Villeneuve's English-Language Films by Major Crew Members
+# Directors by Major Crew Members
 
-A page showing who Denis Villeneuve works with again and again.
+Who directors work with again and again, film by film.
 
-- `index.html`: the layout and the code that draws the page
-- `crew.js`: the films, ratings and crew names
-- `pictures/`: posters and portraits
+- `index.html`: the home page, with a card for each director
+- `directors.js`: the list of directors on the home page
+- `style.css` and `page.js`: the design and code every director's page shares
+- One folder per director, with their `crew.js` (films, ratings, names, colors) and `pictures/`
 
-## Updating it
+## Updating a director
 
-**Crew news:** open `crew.js`, find the role, and replace `'TBA'` on the Bond 26 line. Film counts, averages, underlines and the dropdown update themselves.
+**Crew news:** open that director's `crew.js` and change the name on the right film's line. Counts, averages, underlines, the dropdown and the home page update themselves.
 
-**Rumors:** put `*` right after the name, like `'Greig Fraser*'`. A "Rumored" note appears under the table while any name has one. Remove the `*` once it's confirmed.
+**Rumors:** put `*` right after the name, like `'Greig Fraser*'`. Remove it once it's confirmed.
 
-**A film comes out:** in the film list at the top of `crew.js`, fill in its year and replace `null` with its rating.
+**Upcoming films:** use `'TBA'` for the year and `null` for the rating until the film is out.
 
-**Pictures:** add a JPG to `pictures/` named after the person or film, in lowercase with dashes and no accents:
-`joe-walker.jpg`, `renee-april.jpg`, `dune-part-two.jpg`. If a film's title changes, rename its picture to match.
+**Pictures:** add a JPG to that director's `pictures/`, named after the person or film in lowercase with dashes and no accents, like `renee-april.jpg` or `dune-part-two.jpg`.
+
+## Adding a director
+
+1. Copy an existing director's folder and rename it, like `robert-eggers`.
+2. Change the title in its `index.html`, and everything in its `crew.js`.
+3. Replace the files in `pictures/`.
+4. Add the folder name to `directors.js`.
