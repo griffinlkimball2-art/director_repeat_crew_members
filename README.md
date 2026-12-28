@@ -7,6 +7,10 @@ Who directors work with again and again, film by film.
 - `style.css` and `page.js`: the design and code every director's page shares
 - One folder per director, with their `crew.js` (films, ratings, names, colors) and `pictures/`
 
+## Repeat Collaborator Score
+
+For each released film, count the roles with an underlined name (someone with two or more films in that role), then average across the director's films. The most possible is 8. The director's own credits don't count. The home page works it out from each `crew.js`.
+
 ## Updating a director
 
 **Crew news:** open that director's `crew.js` and change the name on the right film's line. Counts, averages, underlines, the dropdown and the home page update themselves.

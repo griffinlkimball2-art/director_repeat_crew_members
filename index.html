@@ -17,7 +17,7 @@ h2{font-size:clamp(28px,3.4vw,46px);line-height:1.05;margin:0 0 10px;font-weight
 h2 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:6px}h2 a:hover{text-decoration-thickness:4px}h2 a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .card span{display:block;color:var(--soft);margin-top:4px}
 </style></head><body>
-<header><h1>Directors by Major Crew Members</h1><p>Who great directors keep coming back to, film by film. Select a name to see their crew.</p><p><b>English-language films only.</b></p></header>
+<header><h1>Directors by Major Crew Members</h1><p>Who great directors keep coming back to, film by film. Select a name to see their crew.</p><p>Repeat Collaborator Score: in an average film, how many of the 8 roles went to someone the director has used in that role more than once.</p><p><b>English-language films only.</b></p></header>
 <main id="list"></main>
 <script src="directors.js"></script>
 <script>{
@@ -31,7 +31,9 @@ const card=(d,{DV,COLORS,F,C})=>{
  // the crew member with the most released films in one role
  const m={};for(const c in C)F.forEach((f,i)=>f[2]!==null&&C[c][i].split('|').forEach(n=>{if(n!==DV&&n!=='TBA')m[c+'|'+n]=(m[c+'|'+n]||0)+1}));
  const best=Math.max(...Object.values(m)),who=Object.keys(m).filter(k=>m[k]===best).map(k=>k.split('|')[1]).join(', ');
+ // Repeat Collaborator Score: roles per released film held by an underlined name (someone with two or more films in that role)
+ let hits=0;for(const c in C){const names=i=>C[c][i].replaceAll('*','').split('|').filter(n=>n!==DV&&n!=='TBA'),n={};F.forEach((f,i)=>names(i).forEach(x=>n[x]=(n[x]||0)+1));F.forEach((f,i)=>{if(f[2]!==null&&names(i).some(x=>n[x]>1))hits++})}
  const vars=Object.entries(COLORS).map(([k,v])=>`--${k}:light-dark(${v.join(',')})`).join(';');
- return `<article class="card" style="${vars}"><div class="top"><img src="${d}/pictures/${file(DV)}" alt=""><div><h2><a href="${d}/">${DV}</a></h2><span>${out.length} Films${soon?` (${soon} Upcoming)`:''}</span><span>Average Letterboxd Rating: ${avg}</span><span>Most Frequent Collaborator: ${who} (${best} Films)</span></div></div></article>`};
+ return `<article class="card" style="${vars}"><div class="top"><img src="${d}/pictures/${file(DV)}" alt=""><div><h2><a href="${d}/">${DV}</a></h2><span>${out.length} Films${soon?` (${soon} Upcoming)`:''}</span><span>Average Letterboxd Rating: ${avg}</span><span>Most Frequent Collaborator: ${who} (${best} Films)</span><span>Repeat Collaborator Score: ${(hits/out.length).toFixed(2)}</span></div></div></article>`};
 Promise.all(DIRECTORS.map(async d=>card(d,await load(d)).toString())).then(h=>document.getElementById('list').innerHTML=h.join(''));
 }</script></body></html>
