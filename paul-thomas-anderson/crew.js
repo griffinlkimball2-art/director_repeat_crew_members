@@ -136,3 +136,60 @@ const C = {
     'Colleen Atwood',                         // One Battle After Another
   ],
 };
+
+// Academy Awards for each film, shown when someone hovers over or taps its poster. Use 'TBA' until they're known.
+// wins and nominated cover ten categories: Picture, Director, Actor/Actress (leads), Screenplay, Score, Cinematography,
+// Editing, Casting, Production Design and Costume Design. List a category once, under wins if it won.
+// other is every remaining category, as [wins, total nominations including those wins].
+const AWARDS = {
+  'Hard Eight': {
+    wins: [],
+    nominated: [],
+    other: [0, 0],
+  },
+  'Boogie Nights': {
+    wins: [],
+    nominated: ['Screenplay: Paul Thomas Anderson'],
+    other: [0, 2],
+  },
+  'Magnolia': {
+    wins: [],
+    nominated: ['Screenplay: Paul Thomas Anderson'],
+    other: [0, 2],
+  },
+  'Punch-Drunk Love': {
+    wins: [],
+    nominated: [],
+    other: [0, 0],
+  },
+  'There Will Be Blood': {
+    wins: ['Actor/Actress: Daniel Day-Lewis', 'Cinematography: Robert Elswit'],
+    nominated: ['Picture', 'Director: Paul Thomas Anderson', 'Screenplay: Paul Thomas Anderson', 'Editing: Dylan Tichenor', 'Production Design: Jack Fisk'],
+    other: [0, 1],
+  },
+  'The Master': {
+    wins: [],
+    nominated: ['Actor/Actress: Joaquin Phoenix'],
+    other: [0, 2],
+  },
+  'Inherent Vice': {
+    wins: [],
+    nominated: ['Screenplay: Paul Thomas Anderson', 'Costume Design: Mark Bridges'],
+    other: [0, 0],
+  },
+  'Phantom Thread': {
+    wins: ['Costume Design: Mark Bridges'],
+    nominated: ['Picture', 'Director: Paul Thomas Anderson', 'Actor/Actress: Daniel Day-Lewis', 'Score: Jonny Greenwood'],
+    other: [0, 1],
+  },
+  'Licorice Pizza': {
+    wins: [],
+    nominated: ['Picture', 'Director: Paul Thomas Anderson', 'Screenplay: Paul Thomas Anderson'],
+    other: [0, 0],
+  },
+  'One Battle After Another': {
+    wins: ['Picture', 'Director: Paul Thomas Anderson', 'Screenplay: Paul Thomas Anderson', 'Editing: Andy Jurgensen', 'Casting: Cassandra Kulukundis'],
+    nominated: ['Actor/Actress: Leonardo DiCaprio', 'Score: Jonny Greenwood', 'Cinematography: Michael Bauman', 'Production Design: Florencia Martin'],
+    other: [1, 4],
+  },
+};

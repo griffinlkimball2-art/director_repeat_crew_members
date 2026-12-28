@@ -8,8 +8,8 @@ document.body.innerHTML=`<section>
 <div class="pick"><label for="role">See the Top:</label><select id="role"><option value="">Choose a Role</option></select></div>
 <div id="top" aria-live="polite" hidden></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Crew by film"><table id="t"></table></div>
-<div class="foot"><p class="note">Underlined names are recurring crew members, with two or more films.</p><p class="note" id="rumor" hidden>* Rumored</p></div>
-</section>`;
+<div class="foot"><p class="note">Underlined names are recurring crew members, with two or more films.</p><p class="note">Hover over or tap a poster to see its Academy Awards.</p><p class="note" id="rumor" hidden>* Rumored</p></div>
+</section><div id="awards" role="status" hidden></div>`;
 const $=q=>document.querySelector(q);
 const crafts=Object.keys(C),raw=(c,i)=>C[c][i].split('|');
 // a * after a name in crew.js marks a rumor: at() drops it so the name still matches, star() puts it back on screen
@@ -23,7 +23,7 @@ const slot=(k,cls,txt)=>`<div class="slot ${cls}" data-k="${k}"><div>${txt}</div
 const out=f=>f.filter(i=>F[i][2]!==null);
 const count=f=>{const n=out(f).length,u=f.length-n,w=k=>`${k} Film${k===1?'':'s'}`;return w(n)+(u?` (${u} Upcoming)`:'')};
 const avg=g=>{const f=out(g);return(Math.round(f.reduce((s,i)=>s+Math.round(F[i][2]*10),0)*10/f.length)/100).toFixed(2)};
-const poster=i=>slot(F[i][0],'poster',F[i][0]);
+const poster=i=>slot(F[i][0],'poster',F[i][0]).replace('<div ',`<div tabindex="0" role="button" aria-label="Academy Awards for ${F[i][0]}" `);
 // count films per person in one craft, most first (the director's own credits go in NOTES, not in the ranking)
 const rank=c=>{const m={};F.forEach((_,i)=>at(c,i).forEach(n=>{if(n!==DV&&n!=='TBA')(m[n]??=[]).push(i)}));return Object.entries(m).sort((a,b)=>b[1].length-a[1].length)};
 $('#role').insertAdjacentHTML('beforeend',crafts.map(c=>`<option>${c}</option>`).join(''));
@@ -55,4 +55,29 @@ $('#avg').innerHTML=`<span>${count(F.map((_,i)=>i))}</span><span>Average Letterb
 $('#role').onchange=show;
 // load every dropdown portrait ahead of time, so it's ready the moment a role is picked
 const ready=crafts.flatMap(c=>rank(c).filter(x=>x[1].length>1).map(x=>{const im=new Image();im.src=file(x[0]);return im}));
+// Academy Awards pop-up: hover or keyboard focus shows it, a tap shows or hides it on a touchscreen
+const pop=$('#awards'),many=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const awards=t=>{
+ const a=AWARDS[t];if(!a||a==='TBA')return'<p>TBA</p>';
+ const [ow,on]=a.other,w=a.wins.length+ow,n=a.wins.length+a.nominated.length+on;
+ if(!n)return'<p>No nominations</p>';
+ const list=(h,l)=>l.length?`<h4>${h}</h4><ul>${l.map(x=>{const [c,p]=x.split(': ');return`<li>${c}${p?`<span>${p}</span>`:''}</li>`}).join('')}</ul>`:'';
+ return`<p>${many(w,'Win')}, ${many(n,'Nomination')}</p>${list('Won',a.wins)}${list('Nominated',a.nominated)}${on?`<h4>Other Categories</h4><ul><li>${many(ow,'Win')}, ${many(on,'Nomination')}</li></ul>`:''}`};
+let shown=null;
+const hide=()=>{pop.hidden=true;shown=null};
+const open=p=>{
+ shown=p;pop.innerHTML=`<h3>${p.dataset.k}</h3><small>Academy Awards</small>${awards(p.dataset.k)}`;pop.hidden=false;
+ const r=p.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,g=10;
+ // beside the poster if there's room, otherwise centered under it, and always inside the window
+ const side=r.right+g+w<innerWidth?r.right+g:r.left-g-w>0?r.left-g-w:null;
+ pop.style.left=(side??Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)))+'px';
+ pop.style.top=Math.max(8,Math.min(innerHeight-h-8,side===null?r.bottom+g:r.top))+'px'};
+const posterOf=e=>e.target.closest?.('.poster');
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const p=posterOf(e);if(p){if(p!==shown)open(p)}else hide()});
+document.addEventListener('click',e=>{if(e.pointerType==='mouse')return;const p=posterOf(e);if(p&&p!==shown)open(p);else hide()});
+document.addEventListener('focusin',e=>{const p=posterOf(e);if(p&&p.matches(':focus-visible'))open(p)});
+document.addEventListener('focusout',hide);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+addEventListener('scroll',hide,{passive:true,capture:true});
+document.documentElement.addEventListener('pointerleave',hide);
 }

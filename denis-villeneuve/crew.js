@@ -126,3 +126,47 @@ const C = {
     'TBA',                                    // Bond 26
   ],
 };
+
+// Academy Awards for each film, shown when someone hovers over or taps its poster. Use 'TBA' until they're known.
+// wins and nominated cover ten categories: Picture, Director, Actor/Actress (leads), Screenplay, Score, Cinematography,
+// Editing, Casting, Production Design and Costume Design. List a category once, under wins if it won.
+// other is every remaining category, as [wins, total nominations including those wins].
+const AWARDS = {
+  'Prisoners': {
+    wins: [],
+    nominated: ['Cinematography: Roger Deakins'],
+    other: [0, 0],
+  },
+  'Enemy': {
+    wins: [],
+    nominated: [],
+    other: [0, 0],
+  },
+  'Sicario': {
+    wins: [],
+    nominated: ['Score: Jóhann Jóhannsson', 'Cinematography: Roger Deakins'],
+    other: [0, 1],
+  },
+  'Arrival': {
+    wins: [],
+    nominated: ['Picture', 'Director: Denis Villeneuve', 'Screenplay: Eric Heisserer', 'Cinematography: Bradford Young', 'Editing: Joe Walker', 'Production Design: Patrice Vermette'],
+    other: [1, 2],
+  },
+  'Blade Runner 2049': {
+    wins: ['Cinematography: Roger Deakins'],
+    nominated: ['Production Design: Dennis Gassner'],
+    other: [1, 3],
+  },
+  'Dune': {
+    wins: ['Score: Hans Zimmer', 'Cinematography: Greig Fraser', 'Editing: Joe Walker', 'Production Design: Patrice Vermette'],
+    nominated: ['Picture', 'Screenplay: Jon Spaihts, Eric Roth, Denis Villeneuve', 'Costume Design: Jacqueline West, Bob Morgan'],
+    other: [2, 3],
+  },
+  'Dune: Part Two': {
+    wins: [],
+    nominated: ['Picture', 'Cinematography: Greig Fraser', 'Production Design: Patrice Vermette'],
+    other: [2, 2],
+  },
+  'Dune: Part Three': 'TBA',
+  'Bond 26': 'TBA',
+};

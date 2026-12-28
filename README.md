@@ -17,6 +17,8 @@ For each released film, count the roles with an underlined name (someone with tw
 
 **Rumors:** put `*` right after the name, like `'Greig Fraser*'`. Remove it once it's confirmed.
 
+**Awards:** each film's Academy Awards are at the bottom of `crew.js`, under `AWARDS`. The notes there explain the format.
+
 **Upcoming films:** use `'TBA'` for the year and `null` for the rating until the film is out.
 
 **Pictures:** add a JPG to that director's `pictures/`, named after the person or film in lowercase with dashes and no accents, like `renee-april.jpg` or `dune-part-two.jpg`.
