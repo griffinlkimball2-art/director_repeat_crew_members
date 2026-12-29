@@ -31,7 +31,7 @@ function table(){
  $('#dv').innerHTML=slot(DV,'face',`${ini(DV)}`);
  $('#t').innerHTML='<colgroup><col style="width:158px">'+'<col>'.repeat(F.length)+'</colgroup><thead><tr><td></td>'+F.map((f,i)=>`<th scope="col">${poster(i)}${f[0]}</th>`).join('')+'</tr></thead><tbody>'+
  `<tr><th scope="row">Release Year (USA)</th>${F.map(f=>`<td>${f[1]}</td>`).join('')}</tr><tr><th scope="row">Letterboxd Rating</th>${F.map(f=>`<td class="r">${f[2]===null?'NA':f[2].toFixed(1)}</td>`).join('')}</tr>`+
- crafts.map(c=>`<tr><th scope="row">${c}</th>${F.map((_,i)=>`<td>${at(c,i).map(n=>`<span${rank(c).some(x=>x[0]===n&&x[1].length>1)?' class="rep"':''} data-n="${n}">${n}${star(c,i,n)}</span>`).join('')}</td>`).join('')}</tr>`).join('')+'</tbody>'}
+ crafts.map(c=>`<tr data-c="${c}"><th scope="row">${c}</th>${F.map((_,i)=>`<td>${at(c,i).map(n=>`<span${rank(c).some(x=>x[0]===n&&x[1].length>1)?' class="rep"':''} data-n="${n}">${n}${star(c,i,n)}</span>`).join('')}</td>`).join('')}</tr>`).join('')+'</tbody>'}
 function show(){
  const c=$('#role').value,box=$('#top');box.hidden=true;
  document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));
@@ -41,7 +41,8 @@ function show(){
  box.style.setProperty('--n',top.length===4?2:top.length||1);box.style.setProperty('--m',Math.min(top.length,2)||1);
  box.innerHTML=top.map(([n,f])=>`<article><div class="id">${slot(n,'face',`${ini(n)}`)}<h2>${n}<small>${count(f)}</small><small>Average Letterboxd Rating: ${avg(f)}</small></h2></div><div class="made">${f.map(i=>`<div>${poster(i)}${F[i][0]}${star(c,i,n)}<span>${F[i][1]}</span></div>`).join('')}</div></article>`).join('')+(NOTES[c]?`<p class="note">${NOTES[c]}</p>`:'');
  box.hidden=false;
- document.querySelectorAll('#t [data-n]').forEach(e=>e.classList.toggle('hit',top.some(x=>x[0]===e.dataset.n)))}
+ // highlight them in the table, only in the chosen role's row
+ document.querySelectorAll(`#t [data-c="${c}"] [data-n]`).forEach(e=>e.classList.toggle('hit',top.some(x=>x[0]===e.dataset.n)))}
 // make every film column wide enough for the longest name, so names stay on one line
 function fit(){
  if(F.length>9)$('#t').style.fontSize='14.5px';
