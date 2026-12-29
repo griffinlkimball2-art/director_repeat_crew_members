@@ -28,7 +28,7 @@ const F = [
   ["Dune", 1984, 2.9],
   ["Blue Velvet", 1986, 4.1],
   ["Wild at Heart", 1990, 3.9],
-  ["Fire Walk With Me", 1992, 4.4],
+  ["Twin Peaks: Fire Walk With Me", 1992, 4.4],
   ["Lost Highway", 1997, 4.1],
   ["The Straight Story", 1999, 4.2],
   ["Mulholland Drive", 2001, 4.3],
@@ -43,7 +43,7 @@ const C = {
     "Kyle MacLachlan",                              // Dune
     "Isabella Rossellini",                          // Blue Velvet
     "Nicolas Cage",                                 // Wild at Heart
-    "Sheryl Lee",                                   // Fire Walk With Me
+    "Sheryl Lee",                                   // Twin Peaks: Fire Walk With Me
     "Patricia Arquette",                            // Lost Highway
     "Richard Farnsworth",                           // The Straight Story
     "Naomi Watts",                                  // Mulholland Drive
@@ -55,7 +55,7 @@ const C = {
     DV,                                             // Dune
     DV,                                             // Blue Velvet
     DV,                                             // Wild at Heart
-    DV + "|Robert Engels",                          // Fire Walk With Me
+    DV + "|Robert Engels",                          // Twin Peaks: Fire Walk With Me
     DV + "|Barry Gifford",                          // Lost Highway
     "John Roach|Mary Sweeney",                      // The Straight Story
     DV,                                             // Mulholland Drive
@@ -67,7 +67,7 @@ const C = {
     "Toto",                                         // Dune
     "Angelo Badalamenti",                           // Blue Velvet
     "Angelo Badalamenti",                           // Wild at Heart
-    "Angelo Badalamenti",                           // Fire Walk With Me
+    "Angelo Badalamenti",                           // Twin Peaks: Fire Walk With Me
     "Angelo Badalamenti",                           // Lost Highway
     "Angelo Badalamenti",                           // The Straight Story
     "Angelo Badalamenti",                           // Mulholland Drive
@@ -79,7 +79,7 @@ const C = {
     "Freddie Francis",                              // Dune
     "Frederick Elmes",                              // Blue Velvet
     "Frederick Elmes",                              // Wild at Heart
-    "Ronald Victor Garcia",                         // Fire Walk With Me
+    "Ronald Victor Garcia",                         // Twin Peaks: Fire Walk With Me
     "Peter Deming",                                 // Lost Highway
     "Freddie Francis",                              // The Straight Story
     "Peter Deming",                                 // Mulholland Drive
@@ -91,7 +91,7 @@ const C = {
     "Antony Gibbs",                                 // Dune
     "Duwayne Dunham",                               // Blue Velvet
     "Duwayne Dunham",                               // Wild at Heart
-    "Mary Sweeney",                                 // Fire Walk With Me
+    "Mary Sweeney",                                 // Twin Peaks: Fire Walk With Me
     "Mary Sweeney",                                 // Lost Highway
     "Mary Sweeney",                                 // The Straight Story
     "Mary Sweeney",                                 // Mulholland Drive
@@ -103,7 +103,7 @@ const C = {
     "Jane Jenkins",                                 // Dune
     "Johanna Ray|Pat Golden|Pamela Guest",          // Blue Velvet
     "Johanna Ray",                                  // Wild at Heart
-    "Johanna Ray",                                  // Fire Walk With Me
+    "Johanna Ray",                                  // Twin Peaks: Fire Walk With Me
     "Johanna Ray|Elaine Huzzar",                    // Lost Highway
     "Jane Alderman|Lynn Blumenthal",                // The Straight Story
     "Johanna Ray",                                  // Mulholland Drive
@@ -115,7 +115,7 @@ const C = {
     "Anthony Masters",                              // Dune
     "Patricia Norris",                              // Blue Velvet
     "Patricia Norris",                              // Wild at Heart
-    "Patricia Norris",                              // Fire Walk With Me
+    "Patricia Norris",                              // Twin Peaks: Fire Walk With Me
     "Patricia Norris",                              // Lost Highway
     "Jack Fisk",                                    // The Straight Story
     "Jack Fisk",                                    // Mulholland Drive
@@ -127,7 +127,7 @@ const C = {
     "Bob Ringwood",                                 // Dune
     "NA",                                           // Blue Velvet
     "Amy Stofsky",                                  // Wild at Heart
-    "Patricia Norris",                              // Fire Walk With Me
+    "Patricia Norris",                              // Twin Peaks: Fire Walk With Me
     "Patricia Norris",                              // Lost Highway
     "Patricia Norris",                              // The Straight Story
     "Amy Stofsky",                                  // Mulholland Drive
@@ -142,7 +142,7 @@ const AWARDS = {
   "Dune": { wins: [], nominated: [], other: [0, 1] },
   "Blue Velvet": { wins: [], nominated: ["Director: David Lynch"], other: [0, 0] },
   "Wild at Heart": { wins: [], nominated: [], other: [0, 1] },
-  "Fire Walk With Me": { wins: [], nominated: [], other: [0, 0] },
+  "Twin Peaks: Fire Walk With Me": { wins: [], nominated: [], other: [0, 0] },
   "Lost Highway": { wins: [], nominated: [], other: [0, 0] },
   "The Straight Story": { wins: [], nominated: ["Actor/Actress: Richard Farnsworth"], other: [0, 0] },
   "Mulholland Drive": { wins: [], nominated: ["Director: David Lynch"], other: [0, 0] },
