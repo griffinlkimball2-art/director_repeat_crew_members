@@ -87,7 +87,7 @@ const C = {
   ],
   "Editor": [
     DV,                                             // Eraserhead
-    "Anne Coates",                                  // The Elephant Man
+    "Anne V. Coates",                                  // The Elephant Man
     "Antony Gibbs",                                 // Dune
     "Duwayne Dunham",                               // Blue Velvet
     "Duwayne Dunham",                               // Wild at Heart
@@ -104,7 +104,7 @@ const C = {
     "Johanna Ray|Pat Golden|Pamela Guest",          // Blue Velvet
     "Johanna Ray",                                  // Wild at Heart
     "Johanna Ray",                                  // Twin Peaks: Fire Walk With Me
-    "Johanna Ray|Elaine Huzzar",                    // Lost Highway
+    "Johanna Ray|Elaine J. Huzzar",                    // Lost Highway
     "Jane Alderman|Lynn Blumenthal",                // The Straight Story
     "Johanna Ray",                                  // Mulholland Drive
     "Johanna Ray",                                  // Inland Empire

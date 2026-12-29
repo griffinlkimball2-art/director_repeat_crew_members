@@ -86,7 +86,7 @@ const C = {
     "Darius Khondji",                               // Se7en
     "Harris Savides",                               // The Game
     "Jeff Cronenweth",                              // Fight Club
-    "Darius Khondji|Conrad Hall",                   // Panic Room
+    "Darius Khondji|Conrad W. Hall",                   // Panic Room
     "Harris Savides",                               // Zodiac
     "Claudio Miranda",                              // The Curious Case of Benjamin Button
     "Jeff Cronenweth",                              // The Social Network

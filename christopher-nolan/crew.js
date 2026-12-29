@@ -57,7 +57,7 @@ const C = {
     DV,                                             // Following
     DV,                                             // Memento
     "Hillary Seitz",                                // Insomnia
-    "David Goyer|" + DV,                            // Batman Begins
+    "David S. Goyer|" + DV,                            // Batman Begins
     "Jonathan Nolan|" + DV,                         // The Prestige
     "Jonathan Nolan|" + DV,                         // The Dark Knight
     DV,                                             // Inception

@@ -83,7 +83,7 @@ const C = {
     'Greig Fraser*',                          // Bond 26
   ],
   'Editor': [
-    'Joel Cox|Gary Roach',                    // Prisoners
+    'Joel Cox|Gary D. Roach',                    // Prisoners
     'Matthew Hannam',                         // Enemy
     'Joe Walker',                             // Sicario
     'Joe Walker',                             // Arrival

@@ -97,8 +97,8 @@ const C = {
   ],
   "Casting Director": [
     "Ronnie Yeskel",                                // Reservoir Dogs
-    "Ronnie Yeskel|Gary Zuckerbrod",                // Pulp Fiction
-    "Jaki Brown|Robyn Mitchell",                    // Jackie Brown
+    "Ronnie Yeskel|Gary M. Zuckerbrod",                // Pulp Fiction
+    "Jaki Brown|Robyn M. Mitchell",                    // Jackie Brown
     "Koko Maeda|Johanna Ray",                       // Kill Bill: Vol. 1
     "Koko Maeda|Johanna Ray",                       // Kill Bill: Vol. 2
     "Mary Vernieu",                                 // Death Proof
@@ -126,7 +126,7 @@ const C = {
     "Kumiko Ogawa|Catherine Marie Thomas",          // Kill Bill: Vol. 1
     "Kumiko Ogawa|Catherine Marie Thomas",          // Kill Bill: Vol. 2
     "Nina Proctor",                                 // Death Proof
-    "Anna Sheppard",                                // Inglourious Basterds
+    "Anna B. Sheppard",                                // Inglourious Basterds
     "Sharen Davis",                                 // Django Unchained
     "Courtney Hoffman",                             // The Hateful Eight
     "Arianne Phillips",                             // Once Upon a Time... in Hollywood

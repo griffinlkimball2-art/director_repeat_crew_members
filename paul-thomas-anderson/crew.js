@@ -93,7 +93,7 @@ const C = {
     'Dylan Tichenor',                         // Boogie Nights
     'Dylan Tichenor',                         // Magnolia
     'Leslie Jones',                           // Punch-Drunk Love
-    'Dylan Tichenor|Tatiana Riegel',          // There Will Be Blood
+    'Dylan Tichenor|Tatiana S. Riegel',          // There Will Be Blood
     'Leslie Jones|Peter McNulty',             // The Master
     'Leslie Jones',                           // Inherent Vice
     'Dylan Tichenor',                         // Phantom Thread
