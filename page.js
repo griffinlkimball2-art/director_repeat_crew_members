@@ -45,7 +45,10 @@ function show(){
 // make every film column wide enough for the longest name, so names stay on one line
 function fit(){
  if(F.length>9)$('#t').style.fontSize='14.5px';
- const w=Math.max(142,...[...document.querySelectorAll('#t td span')].map(e=>e.offsetWidth+5));
+ // repeat names are measured highlighted, since that's when they're widest
+ const w=Math.max(142,...[...document.querySelectorAll('#t td span')].map(e=>{
+  const on=e.classList.contains('hit');if(e.matches('.rep'))e.classList.add('hit');
+  const x=e.offsetWidth+5;e.classList.toggle('hit',on);return x}));
  document.querySelectorAll('#t col').forEach((c,i)=>{if(i)c.style.width=w+'px'});
  $('#t').style.minWidth=158+w*F.length+'px'}
 table();fit();document.fonts?.ready.then(fit);
