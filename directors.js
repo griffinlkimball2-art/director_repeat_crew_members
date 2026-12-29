@@ -2,4 +2,5 @@
 const DIRECTORS = [
   'denis-villeneuve',
   'paul-thomas-anderson',
+  'david-lynch',
 ];
