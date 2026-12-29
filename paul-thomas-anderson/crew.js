@@ -17,7 +17,7 @@ const COLORS = {
 // Sentences shown in the dropdown panel for a role. Use these for the director's own credits, which aren't ranked.
 const NOTES = {
   'Writer': 'Paul Thomas Anderson wrote all of his movies by himself.',
-  'Cinematographer': 'Anderson shot Phantom Thread himself and shared the credit on Licorice Pizza.',
+  'Cinematographer': 'Anderson shot Phantom Thread himself, uncredited, and shares the credit on Licorice Pizza.',
 };
 
 // One line per film: [title, US release year, Letterboxd rating].
@@ -84,7 +84,7 @@ const C = {
     'Robert Elswit',                          // There Will Be Blood
     'Mihai Malaimare Jr.',                    // The Master
     'Robert Elswit',                          // Inherent Vice
-    DV,                                       // Phantom Thread
+    'NA',                                     // Phantom Thread
     'Michael Bauman|' + DV,                   // Licorice Pizza
     'Michael Bauman',                         // One Battle After Another
   ],
