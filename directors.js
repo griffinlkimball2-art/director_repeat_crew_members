@@ -4,4 +4,5 @@ const DIRECTORS = [
   'paul-thomas-anderson',
   'david-lynch',
   'christopher-nolan',
+  'quentin-tarantino',
 ];
