@@ -42,6 +42,8 @@ const card=(d,{DV,COLORS,F,C})=>{
  // Repeat Collaborator Score: roles per released film held by an underlined name (someone with two or more films in that role)
  let hits=0;for(const c in C){const names=i=>C[c][i].replaceAll('*','').split('|').filter(n=>n!==DV&&n!=='TBA'&&n!=='NA'),n={};F.forEach((f,i)=>names(i).forEach(x=>n[x]=(n[x]||0)+1));F.forEach((f,i)=>{if(f[2]!==null&&names(i).some(x=>n[x]>1))hits++})}
  const vars=Object.entries(COLORS).map(([k,v])=>`--${k}:light-dark(${v.join(',')})`).join(';');
- return `<article class="card" style="${vars}"><div class="top"><img src="${d}/pictures/${file(DV)}" alt=""><div><h2><a href="${d}/">${DV}</a></h2><span>${out.length} Films${soon?` (${soon} Upcoming)`:''}</span><span>Average Letterboxd Rating: ${avg}</span><span>Most Frequent Collaborator: ${who} (${best} Films)</span><span>Repeat Collaborator Score: ${(hits/out.length).toFixed(2)}</span></div></div></article>`};
-Promise.all(DIRECTORS.map(async d=>card(d,await load(d)).toString())).then(h=>document.getElementById('list').innerHTML=h.join(''));
+ const score=hits/out.length;
+ return {score,html:`<article class="card" style="${vars}"><div class="top"><img src="${d}/pictures/${file(DV)}" alt=""><div><h2><a href="${d}/">${DV}</a></h2><span>${out.length} Films${soon?` (${soon} Upcoming)`:''}</span><span>Average Letterboxd Rating: ${avg}</span><span>Most Frequent Collaborator: ${who} (${best} Films)</span><span>Repeat Collaborator Score: ${score.toFixed(2)}</span></div></div></article>`}};
+// highest Repeat Collaborator Score first; ties keep the order in directors.js
+Promise.all(DIRECTORS.map(async d=>card(d,await load(d)))).then(l=>document.getElementById('list').innerHTML=l.sort((a,b)=>b.score-a.score).map(x=>x.html).join(''));
 }</script></body></html>

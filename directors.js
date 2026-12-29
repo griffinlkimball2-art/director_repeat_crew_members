@@ -1,4 +1,4 @@
-// The directors on the home page, in order. Each name is a folder with its own index.html, crew.js and pictures/.
+// The directors on the home page, in any order: the page sorts them by Repeat Collaborator Score, highest first. Each name is a folder with its own index.html, crew.js and pictures/.
 const DIRECTORS = [
   'denis-villeneuve',
   'paul-thomas-anderson',
