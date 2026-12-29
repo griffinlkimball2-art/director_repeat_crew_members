@@ -10,7 +10,9 @@ header{padding:clamp(28px,4vw,56px) max(16px,3vw) clamp(20px,3vw,36px)}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:600;text-wrap:balance}
 header p{margin:12px 0 0;max-width:75ch}header p+p{margin-top:4px}b,dt{font-weight:600}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px clamp(24px,3vw,48px);margin:24px 0 0;max-width:1300px}dd{margin:2px 0 0}
-#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr))}
+/* two directors per row, one on narrow screens */
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){#list{grid-template-columns:1fr}}
 .card{background:var(--bg);color:var(--ink);padding:clamp(20px,3vw,44px) max(16px,3vw);display:block}
 .top{display:flex;gap:clamp(16px,2vw,28px);align-items:center}
 .top img{width:clamp(110px,13vw,190px);aspect-ratio:4/5;object-fit:cover;flex:none;background:var(--dot)}
