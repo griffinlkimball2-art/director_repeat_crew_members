@@ -10,6 +10,10 @@ header{padding:clamp(28px,4vw,56px) max(16px,3vw) clamp(20px,3vw,36px)}
 h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:600;text-wrap:balance}
 header p{margin:12px 0 0;max-width:75ch}header p+p{margin-top:4px}b,dt{font-weight:600}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px clamp(24px,3vw,48px);margin:24px 0 0;max-width:1300px}dd{margin:2px 0 0}
+/* the sort menu sits at the right of the title, or below it on narrow screens */
+.intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.sort{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:24px;font-weight:600}
+select{font:500 20px Jost,Futura,sans-serif;color:inherit;background:light-dark(#f1f1f1,#222);border:2px solid;min-height:48px;padding:0 14px;max-width:100%;cursor:pointer}select:focus-visible{outline:3px solid;outline-offset:3px}
 /* two directors per row, one on narrow screens */
 #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:900px){#list{grid-template-columns:1fr}}
@@ -20,7 +24,8 @@ h2{font-size:clamp(28px,3.4vw,46px);line-height:1.05;margin:0 0 10px;font-weight
 h2 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:6px}h2 a:hover{text-decoration-thickness:4px}h2 a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 .card span{display:block;color:var(--soft);margin-top:4px}
 </style></head><body>
-<header><h1>Directors by Major Crew Members</h1><p>Who great directors keep coming back to, film by film. Select a name to see their crew.</p><p><b>English-language narrative feature films only.</b></p>
+<header><div class="intro"><div><h1>Directors by Major Crew Members</h1><p>Who great directors keep coming back to, film by film. Select a name to see their crew.</p><p><b>English-language narrative feature films only.</b></p></div>
+<div class="sort"><label for="sort">Sort By:</label><select id="sort" autocomplete="off"><option value="score">Repeat Collaborator Score</option><option value="avg">Average Letterboxd Rating</option><option value="films">Number of Films</option></select></div></div>
 <dl>
 <div><dt>The 8 Roles</dt><dd>Top-Billed Actor, Writer, Composer, Cinematographer, Editor, Casting Director, Production Designer and Costume Designer.</dd></div>
 <div><dt>Repeat Collaborator Score</dt><dd>In an average film, how many of the 8 roles went to someone the director has used in that role more than once.</dd></div>
@@ -43,7 +48,12 @@ const card=(d,{DV,COLORS,F,C})=>{
  let hits=0;for(const c in C){const names=i=>C[c][i].replaceAll('*','').split('|').filter(n=>n!==DV&&n!=='TBA'&&n!=='NA'),n={};F.forEach((f,i)=>names(i).forEach(x=>n[x]=(n[x]||0)+1));F.forEach((f,i)=>{if(f[2]!==null&&names(i).some(x=>n[x]>1))hits++})}
  const vars=Object.entries(COLORS).map(([k,v])=>`--${k}:light-dark(${v.join(',')})`).join(';');
  const score=hits/out.length;
- return {score,html:`<article class="card" style="${vars}"><div class="top"><img src="${d}/pictures/${file(DV)}" alt=""><div><h2><a href="${d}/">${DV}</a></h2><span>${out.length} Films${soon?` (${soon} Upcoming)`:''}</span><span>Average Letterboxd Rating: ${avg}</span><span>Most Frequent Collaborator: ${who} (${best} Films)</span><span>Repeat Collaborator Score: ${score.toFixed(2)}</span></div></div></article>`}};
-// highest Repeat Collaborator Score first; ties keep the order in directors.js
-Promise.all(DIRECTORS.map(async d=>card(d,await load(d)))).then(l=>document.getElementById('list').innerHTML=l.sort((a,b)=>b.score-a.score).map(x=>x.html).join(''));
+ return {score,avg:+avg,films:out.length,html:`<article class="card" style="${vars}"><div class="top"><img src="${d}/pictures/${file(DV)}" alt=""><div><h2><a href="${d}/">${DV}</a></h2><span>${out.length} Films${soon?` (${soon} Upcoming)`:''}</span><span>Average Letterboxd Rating: ${avg}</span><span>Most Frequent Collaborator: ${who} (${best} Films)</span><span>Repeat Collaborator Score: ${score.toFixed(2)}</span></div></div></article>`}};
+const list=document.getElementById('list'),by=document.getElementById('sort');
+Promise.all(DIRECTORS.map(async d=>card(d,await load(d)))).then(l=>{
+ list.innerHTML=l.map(x=>x.html).join('');
+ l.forEach((x,i)=>x.el=list.children[i]);
+ // highest first; ties go to the higher Repeat Collaborator Score, then the order in directors.js
+ const sort=()=>list.append(...[...l].sort((a,b)=>b[by.value]-a[by.value]||b.score-a.score).map(x=>x.el));
+ by.onchange=sort;sort()});
 }</script></body></html>
