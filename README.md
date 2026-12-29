@@ -17,7 +17,7 @@ For each released film, count the roles with an underlined name (someone with tw
 
 **Rumors:** put `*` right after the name, like `'Greig Fraser*'`. Remove it once it's confirmed.
 
-**Credited work only:** leave out uncredited work, even the director's own, and smaller credits like additional editor. If it's worth knowing, mention it in `NOTES`.
+**Credited work only:** leave out uncredited work, even the director's own, and smaller credits like additional editor.
 
 **No credit:** use `'NA'` when nobody is credited for a role on a film. It's never underlined, ranked or counted.
 
