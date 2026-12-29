@@ -3,8 +3,7 @@
 for(const k in COLORS)document.documentElement.style.setProperty('--'+k,`light-dark(${COLORS[k].join(',')})`);
 document.title=TITLE;
 document.body.innerHTML=`<section>
-<a class="back" href="../">All Directors</a>
-<div class="hero"><div id="dv"></div><div><h1>${TITLE}</h1><p id="avg"></p></div></div>
+<div class="hero"><div id="dv"></div><div><h1>${TITLE}</h1><p id="avg"></p></div><a class="back" href="../">Back to All Directors</a></div>
 <div class="pick"><label for="role">See the Top:</label><select id="role"><option value="">Choose a Role</option></select></div>
 <div id="top" aria-live="polite" hidden></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Crew by film"><table id="t"></table></div>
