@@ -138,13 +138,13 @@ const C = {
 // Academy Awards for each film's pop-up; other = [wins, nominations] in every other category
 const AWARDS = {
   "Eraserhead": { wins: [], nominated: [], other: [0, 0] },
-  "The Elephant Man": { wins: [], nominated: ["Picture", "Director: David Lynch", "Actor: John Hurt", "Screenplay: Christopher De Vore, Eric Bergren and David Lynch", "Score: John Morris", "Editing: Anne V. Coates", "Production Design: Stuart Craig, Robert Cartwright and Hugh Scaife", "Costume Design: Patricia Norris"], other: [0, 0] },
+  "The Elephant Man": { wins: [], nominated: ["Picture", "Director: David Lynch", "Actor/Actress: John Hurt", "Screenplay: Christopher De Vore, Eric Bergren, David Lynch", "Score: John Morris", "Editing: Anne V. Coates", "Production Design: Stuart Craig", "Costume Design: Patricia Norris"], other: [0, 0] },
   "Dune": { wins: [], nominated: [], other: [0, 1] },
   "Blue Velvet": { wins: [], nominated: ["Director: David Lynch"], other: [0, 0] },
   "Wild at Heart": { wins: [], nominated: [], other: [0, 1] },
   "Fire Walk With Me": { wins: [], nominated: [], other: [0, 0] },
   "Lost Highway": { wins: [], nominated: [], other: [0, 0] },
-  "The Straight Story": { wins: [], nominated: ["Actor: Richard Farnsworth"], other: [0, 0] },
+  "The Straight Story": { wins: [], nominated: ["Actor/Actress: Richard Farnsworth"], other: [0, 0] },
   "Mulholland Drive": { wins: [], nominated: ["Director: David Lynch"], other: [0, 0] },
   "Inland Empire": { wins: [], nominated: [], other: [0, 0] },
 };
