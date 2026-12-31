@@ -50,7 +50,9 @@ function fit(){
   const on=e.classList.contains('hit');if(e.matches('.rep'))e.classList.add('hit');
   const x=e.offsetWidth+5;e.classList.toggle('hit',on);return x}));
  document.querySelectorAll('#t col').forEach((c,i)=>{if(i)c.style.width=w+'px'});
- $('#t').style.minWidth=158+w*F.length+'px'}
+ $('#t').style.minWidth=158+w*F.length+'px';
+ // with only a few films, keep the posters about the size they are on the other pages
+ $('#t').style.maxWidth=158+Math.max(w,190)*F.length+'px'}
 table();fit();document.fonts?.ready.then(fit);
 // only show the rumor note while something is marked
 $('#rumor').hidden=!crafts.some(c=>F.some((_,i)=>C[c][i].includes('*')));
