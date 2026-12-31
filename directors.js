@@ -7,4 +7,5 @@ const DIRECTORS = [
   'quentin-tarantino',
   'david-fincher',
   'stanley-kubrick',
+  'robert-eggers',
 ];
